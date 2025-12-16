@@ -4,7 +4,7 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = 5001;
 
 // Middleware
 // Request logging middleware
@@ -22,10 +22,7 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 }));
 
-// Handle Preflight manually
-app.options('*', (req, res) => {
-    res.sendStatus(200);
-});
+
 
 app.use(express.json());
 
@@ -61,6 +58,6 @@ app.get('/api/test-db', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`🚀 Server running on port ${PORT}`);
 });
