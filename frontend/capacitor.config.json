@@ -1,5 +1,10 @@
 {
   "appId": "com.sakscode.marketingexp",
   "appName": "MarketingExp",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }
