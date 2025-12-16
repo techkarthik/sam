@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import CompanyLogo from '../components/CompanyLogo';
+import api from '../utils/api';
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -10,6 +11,11 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const { login } = useAuth();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        // DEBUG: Alert the API URL to verify connection on mobile
+        alert(`Connecting to Server: ${api.defaults.baseURL}`);
+    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
