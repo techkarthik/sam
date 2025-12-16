@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://192.168.1.55:5000/api';
+const API_URL = 'https://marketingexp.onrender.com/api';
 
 const api = axios.create({
     baseURL: API_URL,
