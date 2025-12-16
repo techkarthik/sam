@@ -18,6 +18,15 @@ if (process.env.TURSO_DATABASE_URL) {
         url: process.env.TURSO_DATABASE_URL,
         authToken: process.env.TURSO_AUTH_TOKEN
     });
+    // Test Connection
+    (async () => {
+        try {
+            await client.execute('SELECT 1');
+            console.log('✅ Turso DB Connected Successfully!');
+        } catch (e) {
+            console.error('❌ Turso DB Connection Failed:', e);
+        }
+    })();
 } else {
     db = new sqlite3.Database(dbPath, (err) => {
         if (err) {

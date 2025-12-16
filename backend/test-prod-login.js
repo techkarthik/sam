@@ -1,5 +1,5 @@
 async function testLogin() {
-    console.log('🧪 Debugging HTML Response...');
+    console.log('🧪 Testing Login on Production URL...');
     const baseUrl = 'https://marketingexp.onrender.com/api/auth/login';
 
     try {
@@ -12,12 +12,22 @@ async function testLogin() {
             })
         });
 
-        const text = await response.text();
-        console.log('Response Status:', response.status);
-        console.log('Response Body Preview:', text.substring(0, 500));
+        if (response.headers.get("content-type")?.includes("application/json")) {
+            const data = await response.json();
+            if (response.ok) {
+                console.log('✅ Login Successful!');
+                console.log('User:', data.user);
+            } else {
+                console.error('❌ Login Failed (API Logic):', data);
+            }
+        } else {
+            const text = await response.text();
+            console.error('❌ Login Failed (Non-JSON response):', response.status, text.substring(0, 200));
+        }
+
 
     } catch (error) {
-        console.error('❌ Network Error:', error.message);
+        console.error('❌ Network/Script Error:', error.message);
     }
 }
 
