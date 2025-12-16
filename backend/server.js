@@ -7,20 +7,21 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-// Middleware
-app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:3000', 'capacitor://localhost', 'http://localhost', 'https://localhost'],
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
-app.use(express.json());
-
 // Request logging middleware
 app.use((req, res, next) => {
     console.log(`📩 ${req.method} ${req.url}`);
+    console.log(`   Origin: ${req.headers.origin}`);
     next();
 });
+
+// Middleware
+app.use(cors({
+    origin: true,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+}));
+app.use(express.json());
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
