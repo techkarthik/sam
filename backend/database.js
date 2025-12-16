@@ -14,19 +14,25 @@ let isTurso = false;
 if (process.env.TURSO_DATABASE_URL) {
     console.log('🌐 Configuring for Turso Database...');
     isTurso = true;
-    client = createClient({
-        url: process.env.TURSO_DATABASE_URL,
-        authToken: process.env.TURSO_AUTH_TOKEN
-    });
-    // Test Connection
-    (async () => {
-        try {
-            await client.execute('SELECT 1');
-            console.log('✅ Turso DB Connected Successfully!');
-        } catch (e) {
-            console.error('❌ Turso DB Connection Failed:', e);
-        }
-    })();
+    try {
+        client = createClient({
+            url: process.env.TURSO_DATABASE_URL,
+            authToken: process.env.TURSO_AUTH_TOKEN
+        });
+
+        // Test Connection
+        (async () => {
+            try {
+                await client.execute('SELECT 1');
+                console.log('✅ Turso DB Connected Successfully!');
+            } catch (e) {
+                console.error('❌ Turso DB Connection Failed:', e);
+            }
+        })();
+    } catch (configError) {
+        console.error('❌ Turso Configuration Error (Check Env Vars):', configError.message);
+        isTurso = false; // Fallback or fail gracefully
+    }
 } else {
     db = new sqlite3.Database(dbPath, (err) => {
         if (err) {
