@@ -13,7 +13,6 @@
     "@capacitor/android": "^6.2.1",
     "@capacitor/cli": "^6.2.1",
     "@capacitor/core": "^6.2.1",
-    "@capacitor/http": "^0.0.2",
     "axios": "^1.13.2",
     "lucide-react": "^0.561.0",
     "react": "^19.2.0",
