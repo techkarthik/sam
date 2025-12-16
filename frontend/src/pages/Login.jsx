@@ -32,6 +32,7 @@ const Login = () => {
             }
         } else {
             setError(result.error);
+            alert(`Login Failed: ${result.error}\n\nTechnical Details: ${JSON.stringify(result.details)}`);
         }
 
         setLoading(false);
