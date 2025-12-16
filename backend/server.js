@@ -40,6 +40,21 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', message: 'MarketingExp API is running' });
 });
 
+// Debug DB Route
+app.get('/api/test-db', async (req, res) => {
+    try {
+        const { createClient } = require('@libsql/client');
+        const client = createClient({
+            url: process.env.TURSO_DATABASE_URL,
+            authToken: process.env.TURSO_AUTH_TOKEN
+        });
+        const result = await client.execute('SELECT 1');
+        res.json({ status: 'OK', data: result });
+    } catch (error) {
+        res.status(500).json({ status: 'ERROR', error: error.message, stack: error.stack });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
 });
