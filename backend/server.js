@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors'); // Re-added
 const path = require('path');
 require('dotenv').config();
 
@@ -14,13 +15,12 @@ app.use((req, res, next) => {
 });
 
 // Middleware
-// Manual CORS to ensure it works
-app.use((req, res, next) => {
-    res.set("Access-Control-Allow-Origin", "*");
-    res.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-    res.set("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
-    next();
-});
+// Use Standard CORS package - Safest option
+app.use(cors({
+    origin: '*', // Allow ALL
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+}));
 
 // Handle Preflight manually
 app.options('*', (req, res) => {
